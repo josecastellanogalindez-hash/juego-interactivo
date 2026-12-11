@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión: Aprende jugando | Unidad IV</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142941;--cyan:#38d6e8;--green:#72e6b1;--white:#f4f8ff;--muted:#a8bbd0;--red:#ff8290;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17385a 0,#07111f 43%,#050b14 100%);color:var(--white);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}.tag{border:1px solid #2c5670;border-radius:999px;padding:7px 12px;color:var(--cyan);letter-spacing:.08em;font-size:.72rem;font-weight:800}
+.hero{padding:34px 0 22px;text-align:center}.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(135deg,#1b718c,#2451a0);display:grid;place-items:center;font-size:2.3rem;box-shadow:0 12px 45px #1ac9dd30}.eyebrow{color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.04;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.65}
+.panel{background:linear-gradient(145deg,#12243a,#0d1b2d);border:1px solid #29435c;border-radius:22px;padding:24px;box-shadow:0 20px 60px #0004}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}.stat{background:#0a1727;border:1px solid #29435c;border-radius:14px;padding:10px 16px;min-width:110px;text-align:center}.stat b{display:block;color:var(--green);font-size:1.25rem}.stat small{color:var(--muted)}
+h2{margin:0 0 10px;font-size:1.45rem}p{line-height:1.6}.muted{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.step{background:#0a1727;border:1px solid #29435c;border-radius:14px;padding:14px;text-align:center}.step .ico{font-size:1.45rem}.step b{display:block;margin:7px 0 4px}.step small{color:var(--muted);line-height:1.35;display:block}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:14px 18px;font-weight:800;transition:.18s}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.primary{background:linear-gradient(90deg,#36d4e5,#72e6b1);color:#071522;min-width:190px}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.option{display:block;width:100%;text-align:left;background:#10243a;border:1px solid #31516c;color:var(--white);margin:10px 0;padding:15px 16px}.option:hover{border-color:var(--cyan);background:#17324c}.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#123a37}.option.wrong{border-color:var(--red);background:#3b202c}
+.progress{height:8px;background:#263a50;border-radius:99px;overflow:hidden;margin:16px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}.qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;gap:10px}.question{font-size:1.25rem;line-height:1.4;margin:18px 0}.feedback{border-radius:14px;padding:14px 16px;margin:16px 0;line-height:1.5;display:none}.feedback.good{display:block;background:#123a37;border:1px solid #348b70}.feedback.bad{display:block;background:#3b202c;border:1px solid #a94e67}.actions{display:flex;justify-content:flex-end;margin-top:18px}.hidden{display:none!important}.result{text-align:center}.result .score{font-size:3rem;color:var(--green);font-weight:900;margin:8px}.result ul{text-align:left;color:var(--muted);line-height:1.8}.footer{text-align:center;color:#7f96ad;font-size:.8rem;margin-top:20px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.panel{padding:19px}.top{align-items:flex-start}.stats{justify-content:stretch}.stat{flex:1;min-width:85px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span>RECURSO EDUCATIVO INTERACTIVO</span><span class="tag">UNIDAD IV · GAMIFICACIÓN</span></div>
+ <header class="hero">
+  <div class="orb">🎮</div><div class="eyebrow">Activa tu curiosidad · demuestra lo que sabes</div>
+  <h1>MISIÓN: <span>APRENDE JUGANDO</span></h1>
+  <p>Supera tres retos sobre la creación de contenidos interactivos. Responde, toma decisiones y recibe retroalimentación para desbloquear tu resultado.</p>
+ </header>
+ <div class="stats"><div class="stat"><b id="pointsTop">0</b><small>Puntos</small></div><div class="stat"><b>3</b><small>Retos</small></div><div class="stat"><b>🏆</b><small>Meta: 300 pts</small></div></div>
+ <section class="panel" id="intro">
+  <h2>Tu misión comienza aquí</h2><p class="muted">En esta actividad aprenderás cómo una experiencia gamificada puede motivar la participación y apoyar el aprendizaje.</p>
+  <div class="steps">
+   <div class="step"><div class="ico">❓</div><b>Reto 1 · Preguntas</b><small>Comprueba tus conocimientos.</small></div>
+   <div class="step"><div class="ico">🧭</div><b>Reto 2 · Decisiones</b><small>Elige una estrategia adecuada.</small></div>
+   <div class="step"><div class="ico">💡</div><b>Reto 3 · Feedback</b><small>Aprende de cada respuesta.</small></div>
+  </div>
+  <p class="muted"><b>Cómo jugar:</b> selecciona una respuesta en cada reto. Cada acierto suma 100 puntos. Lee la explicación antes de continuar.</p>
+  <button class="primary" onclick="startGame()">COMENZAR MISIÓN →</button>
+ </section>
+ <section class="panel hidden" id="game">
+  <div class="qtop"><span id="level">RETO 1 DE 3</span><span id="score">0 puntos</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="eyebrow" id="category">PREGUNTAS</div>
+  <h2 class="question" id="question"></h2>
+  <div id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary hidden" id="next" onclick="nextQuestion()">SIGUIENTE RETO →</button></div>
+ </section>
+ <section class="panel hidden result" id="result">
+  <div style="font-size:3rem" id="medal">🏆</div><div class="eyebrow">MISIÓN COMPLETADA</div>
+  <h2 id="resultTitle">¡Buen trabajo!</h2><div class="score" id="finalScore">300/300</div>
+  <p id="resultText"></p>
+  <ul><li><b>Preguntas:</b> permiten comprobar lo que se ha aprendido.</li><li><b>Decisiones:</b> hacen que el participante elija y participe activamente.</li><li><b>Retroalimentación:</b> explica el resultado y orienta cómo mejorar.</li></ul>
+  <button class="primary" onclick="restart()">VOLVER A JUGAR ↻</button>
+ </section>
+ <div class="footer">Diseñado como prototipo rápido · Unidad IV: Creación de contenidos interactivos</div>
+</div>
+<script>
+const data=[
+ {cat:"RETO 1 · PREGUNTAS",q:"¿Cuál es el propósito principal de un contenido de aprendizaje interactivo?",opts:["Presentar información para que el estudiante solo la lea.","Lograr que el estudiante participe, explore y tome parte activa en el aprendizaje.","Sustituir toda explicación del docente por animaciones."],correct:1,why:"¡Exacto! La interacción invita al estudiante a participar activamente y no solo a recibir información."},
+ {cat:"RETO 2 · DECISIONES",q:"Tu clase necesita practicar conceptos mediante un concurso de preguntas con resultados inmediatos. ¿Qué recurso elegirías?",opts:["Kahoot, para organizar un cuestionario tipo concurso.","Un documento de texto sin actividades.","Una imagen fija sin preguntas ni botones."],correct:0,why:"¡Buena decisión! Kahoot permite crear cuestionarios tipo juego y revisar las respuestas de los participantes."},
+ {cat:"RETO 3 · RETROALIMENTACIÓN",q:"Un estudiante selecciona una respuesta incorrecta. ¿Cuál es la mejor retroalimentación?",opts:["Decir únicamente “incorrecto” y terminar la actividad.","No mostrar ningún resultado.","Explicar por qué no es correcta, orientar y permitir un nuevo intento."],correct:2,why:"¡Muy bien! Una retroalimentación útil explica el error, orienta al estudiante y le da oportunidad de mejorar."}
+];
+let current=0,points=0,answered=false;
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');current=0;points=0;render()}
+function render(){answered=false;let d=data[current];document.getElementById('level').textContent=`RETO ${current+1} DE 3`;document.getElementById('score').textContent=points+' puntos';document.getElementById('pointsTop').textContent=points;document.getElementById('bar').style.width=(current/3*100)+'%';document.getElementById('category').textContent=d.cat;document.getElementById('question').textContent=d.q;document.getElementById('feedback').className='feedback';document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');let box=document.getElementById('options');box.innerHTML='';d.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>choose(i);box.appendChild(b)})}
+function choose(i){if(answered)return;answered=true;let d=data[current],ok=i===d.correct;if(ok)points+=100;[...document.querySelectorAll('.option')].forEach((b,n)=>{b.disabled=true;if(n===d.correct)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});let f=document.getElementById('feedback');f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'✓ ¡Respuesta correcta! ':'✦ ¡Sigue aprendiendo! ')+d.why;document.getElementById('score').textContent=points+' puntos';document.getElementById('pointsTop').textContent=points;let next=document.getElementById('next');next.textContent=current===2?'VER RESULTADO →':'SIGUIENTE RETO →';next.classList.remove('hidden')}
+function nextQuestion(){if(current<2){current++;render()}else finish()}
+function finish(){document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('bar').style.width='100%';document.getElementById('finalScore').textContent=points+'/300';let title=points===300?'¡Eres un experto en aprendizaje interactivo!':points>=100?'¡Misión cumplida! Sigue fortaleciendo tus conocimientos.':'¡Buen intento! La práctica te ayudará a mejorar.';document.getElementById('resultTitle').textContent=title;document.getElementById('resultText').textContent=`Obtuviste ${points} puntos de 300. ${points===300?'Dominaste los tres retos.': 'Revisa las explicaciones y vuelve a intentarlo para conseguir la puntuación máxima.'}`;document.getElementById('medal').textContent=points===300?'🏆':points>=100?'🥈':'🌱'}
+function restart(){document.getElementById('result').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');document.getElementById('pointsTop').textContent='0';document.getElementById('bar').style.width='0'}
+</script>
+</body></html>
